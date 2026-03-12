@@ -1,0 +1,27 @@
+# import everything from tkinter module
+from tkinter import *
+import tkinter.messagebox
+from tkinter import simpledialog
+
+# create a tkinter root window
+root = Tk()
+
+# root window title and dimension
+root.title("Enter your name and get greeted")
+root.geometry('500x300')
+
+# Function to ask name and show greeting
+def onClick():
+    user_name = simpledialog.askstring("Your Name", "Enter your name:")
+    if user_name:
+        tkinter.messagebox.showinfo("Greeting", f"Welcome {user_name}!")
+    else:
+        tkinter.messagebox.showwarning("No Name", "You didn't enter a name!")
+
+# Create a Button
+button = Button(root, text="Click Me", command=onClick, height=5, width=10)
+
+# Set the position of button on the window
+button.pack(side='bottom')
+
+root.mainloop()
